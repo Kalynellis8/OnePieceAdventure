@@ -193,6 +193,9 @@ function gameLoop() {
          ctx.fillStyle = "white";
          ctx.font = "50px Arial";
          ctx.fillText("GAME OVER",180,200);
+
+         ctx.font = "30px Arial";
+         ctx.fillText("Final Score:" + score, 220, 260);
         return;
     }
     ctx.clearRect(0, 0, canvas.width, canvas.height);
