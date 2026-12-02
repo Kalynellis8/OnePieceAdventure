@@ -196,6 +196,8 @@ function gameLoop() {
 
          ctx.font = "30px Arial";
          ctx.fillText("Final Score:" + score, 220, 260);
+
+         ctx.fillText("Press R to Restart", 180, 320);
         return;
     }
     ctx.clearRect(0, 0, canvas.width, canvas.height);
