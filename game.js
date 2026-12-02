@@ -25,6 +25,10 @@ let gameOver = false;
 
 document.addEventListener("keydown", function(event) {
     keys[event.key] = true;
+
+    if(gameOver && event.key.toLowerCase() === "r") {
+        restartGame();
+    }
 });
 
 document.addEventListener("keyup", function(event) {
