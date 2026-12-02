@@ -15,6 +15,8 @@ let keys = {};
 
 let obstacles = [];
 
+let bonuses = [];
+
 let obstacleSpeed = 4;
 
 let score = 0;
@@ -81,17 +83,53 @@ function drawGame() {
 }
 
 function spawnObstacles() {
-    
-    console.log("Spawning obstacle");
-    
-    obstacles.push({
-        x: 700,
+
+    for(let i = 0; i < 3; i++) {
+
+         obstacles.push({
+        x: 700 + (i * 100),
         y: Math.random() * (canvas.height - 50),
         width: 50,
         height: 50,
         speed: obstacleSpeed
+     });
+}
+}
+
+function spawnBonuses() {
+
+    bonuses.push({
+        x: 700,
+        y: Math.random() * (canvas.height - 40),
+        width: 40,
+        height: 40,
+        speed: 3
     });
 }
+
+function drawBonuses() {
+
+    ctx.fillStyle = "purple";
+
+    for(let i =0; i < bonuses.length; i++) {
+
+        ctx.fillRect(
+            bonuses[i].x,
+            bonuses[i].y,
+            bonuses[i].width,
+            bonuses[i].height
+        
+        )
+    }
+}
+
+function moveBonuses() {
+
+    for(let i =0; i < bonuses.length; i++) {
+
+        bonuses[i].x -= bonuses[i].speed;
+    }
+} 
 function moveObstacles() {
 
     for(let i = 0; i < obstacles.length; i++) {
@@ -108,27 +146,53 @@ function moveObstacles() {
 }
 function checkCollisions() {
 
+    // Obstacle collisions
     for(let i = 0; i < obstacles.length; i++) {
-        
-        if(
-            player.x < obstacles[i].x +
-    obstacles[i].width&&
-                player.x + player.width > obstacles[i].x&&
 
-                player.y < obstacles[i].y +
-    obstacles[i].height&&
-                player.y + player.height > obstacles[i].y
-    
+        if(
+            player.x < obstacles[i].x + obstacles[i].width &&
+            player.x + player.width > obstacles[i].x &&
+            player.y < obstacles[i].y + obstacles[i].height &&
+            player.y + player.height > obstacles[i].y
         ) {
-           gameOver = true;
+            gameOver = true;
             console.log("GAME OVER");
         }
     }
+
+    // Bonus collisions
+    for(let i = bonuses.length - 1; i >= 0; i--) {
+
+        if(
+            player.x < bonuses[i].x + bonuses[i].width &&
+            player.x + player.width > bonuses[i].x &&
+            player.y < bonuses[i].y + bonuses[i].height &&
+            player.y + player.height > bonuses[i].y
+        ) {
+
+            score += 10;
+
+            bonuses.splice(i, 1);
+
+            console.log("BONUS COLLECTED!");
+        }
+    }
 }
+
+
+
 function gameLoop() {
 
 
     if(gameOver) {
+
+        ctx.fillStyle = "black";
+
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+         ctx.fillStyle = "white";
+         ctx.font = "50px Arial";
+         ctx.fillText("GAME OVER",180,200);
         return;
     }
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -137,9 +201,13 @@ function gameLoop() {
 
     moveObstacles();
 
+    moveBonuses();
+
     checkCollisions();
 
     drawPlayer();
+
+    drawBonuses();
 
     drawObstacles();
 
@@ -155,7 +223,8 @@ function updateGame() {
 }
 
 
-setInterval(spawnObstacles, 2000);
+setInterval(spawnObstacles, 5000);
+setInterval(spawnBonuses, 7000);
 
 setInterval(function() {
 
