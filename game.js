@@ -195,6 +195,8 @@ function restartGame() {
     obstacleSpeed = 4;
 
     gameOver = false;
+
+    requestAnimationFrame(gameLoop);
 }
 
 function gameLoop() {
