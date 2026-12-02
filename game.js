@@ -179,7 +179,19 @@ function checkCollisions() {
     }
 }
 
+function restartGame() {
 
+    player.x =300;
+    player.y = 100;
+
+    obstacles = [];
+    bonuses = [];
+
+    score = 0;
+    obstacleSpeed = 4;
+
+    gameOver = false;
+}
 
 function gameLoop() {
 
