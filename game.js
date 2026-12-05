@@ -1,6 +1,9 @@
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
+const luffyImage = new Image();
+luffyImage.src = "images/luffy.png";
+
 
 let player = {
     x: 300,
@@ -54,12 +57,12 @@ function movePlayer() {
     }
 }
 function drawPlayer(){ 
-    ctx.fillStyle = "red";
-    ctx.fillRect( 
-        player.x,
-        player.y,
-        player.width,
-        player.height
+   ctx.drawImage(
+       luffyImage,
+       player.x,
+       player.y,
+       player.width,
+       player.height
     );
 }
 function drawObstacles() {
