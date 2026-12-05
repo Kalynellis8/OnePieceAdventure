@@ -2,8 +2,14 @@ const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
 const luffyImage = new Image();
-luffyImage.src = "images/luffy.png";
+luffyImage.src = "luffy.jpg";
+luffyImage.onload = function() {
+    console.log("Luffy loaded");
+};
 
+luffyImage.onerror = function() {
+    console.log("Luffy FAILED to load");
+};
 
 let player = {
     x: 300,
