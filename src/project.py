@@ -26,7 +26,11 @@ obstacle_x = 800
 obstacle_y = random.randint(0,550)
 obstacle_speed = 0.3
 
+purple_box = pygame.Surface((50,50))
+purple_box.fill((160, 32, 240))
 
+purple_x = 800
+purple_y = random.randint(0, 550)
 
 
 
@@ -72,6 +76,13 @@ while running:
         50,
         50
     ) 
+    purple_rect = pygame.Rect(
+        purple_x,
+        purple_y,
+        50,
+        50
+    )
+
 
     if player_rect.colliderect(obstacle_rect):
         game_state = "game_over"
@@ -120,12 +131,19 @@ while running:
 
     screen.blit(luffy, (player_x, player_y))
     screen.blit(chest, (chest_x, chest_y))
-
+    screen.blit(purple_box, (purple_x, purple_y))
     score_text = font.render(
         f"Score: {score}",
         True,
         (255,0,0)
     )
+
+    if player_rect.colliderect(purple_rect):
+
+        score = max(0, score - 50)
+
+        purple_x = 800
+        purple_y = random.randint(0,550)
 
     screen.blit(score_text, (20,20))
 
@@ -141,6 +159,11 @@ while running:
         (obstacle_x, obstacle_y, 50, 50)
     )
 
+    purple_x -= 0.5
+
+    if purple_x < -50:
+        purple_x =800
+        purple_y =random.randint(0,550)
     if game_state == "game_over":
 
         screen.fill((0,0,0))
