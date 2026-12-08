@@ -21,7 +21,7 @@ chest = pygame.transform.scale(chest, (80, 80))
 # Player position
 player_x = 300
 player_y = 200
-player_speed = 0.5
+player_speed = 0.1
 
 # Chest position
 chest_x = 500
