@@ -7,7 +7,7 @@ font = pygame.font.SysFont(None, 40)
 screen = pygame.display.set_mode((800,600))
 
 luffy = pygame.image.load("luffy.png")
-luffy = pygame.transform.scale(luffy,(80,80))
+luffy = pygame.transform.scale(luffy,(90,90))
 
 chest = pygame.image.load("chest.png")
 chest = pygame.transform.scale(chest,(80,80))
@@ -24,8 +24,11 @@ game_state = "playing"
 
 obstacle_x = 800
 obstacle_y = random.randint(0,550)
+obstacle_speed = 0.3
 
-obstacle_speed = 0.5
+
+
+
 
 running = True 
 
