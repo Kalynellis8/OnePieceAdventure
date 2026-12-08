@@ -4,6 +4,8 @@ import pygame
 pygame.init()
 font = pygame.font.SysFont(None, 40)
 
+
+
 screen = pygame.display.set_mode((800,600))
 
 luffy = pygame.image.load("luffy.png")
@@ -118,16 +120,16 @@ while running:
 
     
     if keys[pygame.K_LEFT]:
-        player_x -= 0.5
+        player_x -= 0.1
 
     if keys[pygame.K_RIGHT]:
-        player_x += 0.5
+        player_x += 0.1
 
     if keys[pygame.K_UP]:
-        player_y -= 0.5
+        player_y -= 0.1
 
     if keys[pygame.K_DOWN]:
-        player_y += 0.5
+        player_y += 0.1
 
     screen.blit(luffy, (player_x, player_y))
     screen.blit(chest, (chest_x, chest_y))
@@ -159,7 +161,7 @@ while running:
         (obstacle_x, obstacle_y, 50, 50)
     )
 
-    purple_x -= 0.5
+    purple_x -= 0.1
 
     if purple_x < -50:
         purple_x =800
