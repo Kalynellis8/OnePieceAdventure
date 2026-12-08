@@ -1,41 +1,46 @@
 import random
 import pygame
+import os
 
 pygame.init()
 
-# Fonts
-font = pygame.font.SysFont(None, 40)
-title_font = pygame.font.SysFont(None, 60)
+# --------------------------------
+# SCREEN AND FONTS
+# --------------------------------
 
-# Screen
 screen = pygame.display.set_mode((800, 600))
 pygame.display.set_caption("One Piece Adventure")
 
-# Images
-luffy = pygame.image.load("luffy.png")
+font = pygame.font.SysFont(None, 40)
+title_font = pygame.font.SysFont(None, 60)
+
+# --------------------------------
+# IMAGES
+# --------------------------------
+
+luffy = pygame.image.load(os.path.join(os.path.dirname(__file__), "luffy.png"))
 luffy = pygame.transform.scale(luffy, (90, 90))
 
-chest = pygame.image.load("chest.png")
+chest = pygame.image.load(os.path.join(os.path.dirname(__file__), "chest.png"))
 chest = pygame.transform.scale(chest, (80, 80))
 
-# Player position
+# --------------------------------
+# GAME VARIABLES
+# --------------------------------
+
 player_x = 300
 player_y = 200
 player_speed = 0.1
 
-# Chest position
 chest_x = 500
 chest_y = 300
 
-# Score
 score = 0
 
-# Yellow obstacle
 obstacle_x = 800
 obstacle_y = random.randint(0, 550)
 obstacle_speed = 0.3
 
-# Purple penalty box
 purple_box = pygame.Surface((50, 50))
 purple_box.fill((160, 32, 240))
 
@@ -43,182 +48,262 @@ purple_x = 800
 purple_y = random.randint(0, 550)
 purple_speed = 0.1
 
-# Game state
 game_state = "playing"
 
-# Game loop
-running = True
 
-while running:
+# --------------------------------
+# FUNCTION 1: MOVE PLAYER
+# --------------------------------
 
-    # EVENTS
-    for event in pygame.event.get():
+def move_player():
+    global player_x, player_y
 
-        if event.type == pygame.QUIT:
-            running = False
+    keys = pygame.key.get_pressed()
 
-        if event.type == pygame.KEYDOWN:
+    if keys[pygame.K_LEFT]:
+        player_x -= player_speed
 
-            # Restart game
-            if event.key == pygame.K_SPACE and game_state == "game_over":
+    if keys[pygame.K_RIGHT]:
+        player_x += player_speed
 
-                player_x = 300
-                player_y = 200
+    if keys[pygame.K_UP]:
+        player_y -= player_speed
 
-                chest_x = 500
-                chest_y = 300
+    if keys[pygame.K_DOWN]:
+        player_y += player_speed
 
-                obstacle_x = 800
-                obstacle_y = random.randint(0, 550)
+    # Keep Luffy inside the screen
+    player_x = max(0, min(player_x, 710))
+    player_y = max(0, min(player_y, 510))
 
-                purple_x = 800
-                purple_y = random.randint(0, 550)
 
-                score = 0
+# --------------------------------
+# FUNCTION 2: CHECK COLLISIONS
+# --------------------------------
 
-                game_state = "playing"
+def check_collisions():
+    global score
+    global chest_x, chest_y
+    global purple_x, purple_y
+    global game_state
 
-    # PLAYING STATE
-    if game_state == "playing":
+    player_rect = pygame.Rect(
+        player_x, player_y, 90, 90
+    )
 
-        screen.fill((0, 100, 255))
+    chest_rect = pygame.Rect(
+        chest_x, chest_y, 80, 80
+    )
 
-        # Keyboard input
-        keys = pygame.key.get_pressed()
+    obstacle_rect = pygame.Rect(
+        obstacle_x, obstacle_y, 50, 50
+    )
 
-        if keys[pygame.K_LEFT]:
-            player_x -= player_speed
+    purple_rect = pygame.Rect(
+        purple_x, purple_y, 50, 50
+    )
 
-        if keys[pygame.K_RIGHT]:
-            player_x += player_speed
+    # Collect chest
+    if player_rect.colliderect(chest_rect):
 
-        if keys[pygame.K_UP]:
-            player_y -= player_speed
+        score += 50
 
-        if keys[pygame.K_DOWN]:
-            player_y += player_speed
+        chest_x = random.randint(0, 720)
+        chest_y = random.randint(0, 520)
 
-        # Keep Luffy inside the screen
-        player_x = max(0, min(player_x, 710))
-        player_y = max(0, min(player_y, 510))
+    # Hit yellow obstacle
+    if player_rect.colliderect(obstacle_rect):
 
-        # Create rectangles
-        player_rect = pygame.Rect(
-            player_x, player_y, 90, 90
-        )
+        game_state = "game_over"
 
-        obstacle_rect = pygame.Rect(
-            obstacle_x, obstacle_y, 50, 50
-        )
+    # Hit purple box
+    if player_rect.colliderect(purple_rect):
 
-        chest_rect = pygame.Rect(
-            chest_x, chest_y, 80, 80
-        )
+        score = max(0, score - 50)
 
-        purple_rect = pygame.Rect(
-            purple_x, purple_y, 50, 50
-        )
+        purple_x = 800
+        purple_y = random.randint(0, 550)
 
-        # Yellow obstacle collision
-        if player_rect.colliderect(obstacle_rect):
-            game_state = "game_over"
 
-        # Chest collision
-        if player_rect.colliderect(chest_rect):
+# --------------------------------
+# FUNCTION 3: MOVE OBJECTS
+# --------------------------------
 
-            score += 50
+def move_objects():
+    global obstacle_x, obstacle_y
+    global purple_x, purple_y
 
-            chest_x = random.randint(0, 720)
-            chest_y = random.randint(0, 520)
+    # Move yellow obstacle
+    obstacle_x -= obstacle_speed
 
-        # Purple box collision
-        if player_rect.colliderect(purple_rect):
+    if obstacle_x < -50:
 
-            score = max(0, score - 50)
+        obstacle_x = 800
+        obstacle_y = random.randint(0, 550)
 
-            purple_x = 800
-            purple_y = random.randint(0, 550)
+    # Move purple box
+    purple_x -= purple_speed
 
-        # Move yellow obstacle
-        obstacle_x -= obstacle_speed
+    if purple_x < -50:
 
-        if obstacle_x < -50:
+        purple_x = 800
+        purple_y = random.randint(0, 550)
 
-            obstacle_x = 800
-            obstacle_y = random.randint(0, 550)
 
-        # Move purple box
-        purple_x -= purple_speed
+# --------------------------------
+# FUNCTION 4: DRAW GAME
+# --------------------------------
 
-        if purple_x < -50:
+def draw_game():
 
-            purple_x = 800
-            purple_y = random.randint(0, 550)
+    screen.fill((0, 100, 255))
 
-        # Draw objects
-        screen.blit(luffy, (player_x, player_y))
-        screen.blit(chest, (chest_x, chest_y))
-        screen.blit(purple_box, (purple_x, purple_y))
+    # Draw Luffy and objects
+    screen.blit(luffy, (player_x, player_y))
+    screen.blit(chest, (chest_x, chest_y))
+    screen.blit(purple_box, (purple_x, purple_y))
 
-        pygame.draw.rect(
-            screen,
-            (255, 255, 0),
-            (obstacle_x, obstacle_y, 50, 50)
-        )
+    # Draw yellow obstacle
+    pygame.draw.rect(
+        screen,
+        (255, 255, 0),
+        (obstacle_x, obstacle_y, 50, 50)
+    )
 
-        # Display score
-        score_text = font.render(
-            f"Score: {score}",
-            True,
-            (255, 255, 255)
-        )
+    # Display score
+    score_text = font.render(
+        f"Score: {score}",
+        True,
+        (255, 255, 255)
+    )
 
-        screen.blit(score_text, (20, 20))
+    screen.blit(score_text, (20, 20))
 
-        # Display game title
-        title_text = title_font.render(
-            "One Piece Adventure",
-            True,
-            (255, 255, 0)
-        )
+    # Display title
+    title_text = title_font.render(
+        "One Piece Adventure",
+        True,
+        (255, 255, 0)
+    )
 
-        screen.blit(title_text, (220, 65))
+    screen.blit(title_text, (220, 65))
 
-    # GAME OVER STATE
-    elif game_state == "game_over":
 
-        screen.fill((0, 0, 0))
+# --------------------------------
+# FUNCTION 5: DRAW GAME OVER
+# --------------------------------
 
-        title_text = title_font.render(
-            "One Piece Adventure",
-            True,
-            (255, 255, 255)
-        )
+def draw_game_over():
 
-        game_over_text = font.render(
-            "GAME OVER!",
-            True,
-            (255, 0, 0)
-        )
+    screen.fill((0, 0, 0))
 
-        final_score = font.render(
-            f"Final Score: {score}",
-            True,
-            (255, 255, 255)
-        )
+    title_text = title_font.render(
+        "One Piece Adventure",
+        True,
+        (255, 255, 255)
+    )
 
-        restart_text = font.render(
-            "Press SPACE to restart",
-            True,
-            (255, 255, 255)
-        )
+    game_over_text = font.render(
+        "GAME OVER!",
+        True,
+        (255, 0, 0)
+    )
 
-        screen.blit(title_text, (220, 20))
-        screen.blit(game_over_text, (270, 200))
-        screen.blit(final_score, (290, 260))
-        screen.blit(restart_text, (220, 330))
+    final_score = font.render(
+        f"Final Score: {score}",
+        True,
+        (255, 255, 255)
+    )
 
-    # Update display
-    pygame.display.update()
+    restart_text = font.render(
+        "Press SPACE to restart",
+        True,
+        (255, 255, 255)
+    )
 
-pygame.quit()
+    screen.blit(title_text, (220, 20))
+    screen.blit(game_over_text, (270, 200))
+    screen.blit(final_score, (290, 260))
+    screen.blit(restart_text, (220, 330))
+
+
+# --------------------------------
+# FUNCTION 6: RESET GAME
+# --------------------------------
+
+def reset_game():
+    global player_x, player_y
+    global chest_x, chest_y
+    global obstacle_x, obstacle_y
+    global purple_x, purple_y
+    global score, game_state
+
+    player_x = 300
+    player_y = 200
+
+    chest_x = 500
+    chest_y = 300
+
+    obstacle_x = 800
+    obstacle_y = random.randint(0, 550)
+
+    purple_x = 800
+    purple_y = random.randint(0, 550)
+
+    score = 0
+
+    game_state = "playing"
+
+
+# --------------------------------
+# FUNCTION 7: MAIN GAME
+# --------------------------------
+
+def main():
+
+    global game_state
+
+    running = True
+
+    while running:
+
+        # Handle events
+        for event in pygame.event.get():
+
+            if event.type == pygame.QUIT:
+                running = False
+
+            if event.type == pygame.KEYDOWN:
+
+                if event.key == pygame.K_SPACE and game_state == "game_over":
+                    reset_game()
+
+        # Playing state
+        if game_state == "playing":
+
+            move_player()
+
+            check_collisions()
+
+            if game_state == "playing":
+
+                move_objects()
+
+                draw_game()
+
+        # Game over state
+        elif game_state == "game_over":
+
+            draw_game_over()
+
+        pygame.display.update()
+
+    pygame.quit()
+
+
+# --------------------------------
+# START GAME
+# --------------------------------
+
+if __name__ == "__main__":
+    main()
