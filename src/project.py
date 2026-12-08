@@ -23,7 +23,7 @@ score = 0
 obstacle_x = 800
 obstacle_y = random.randint(0,550)
 
-obstacle_speed = 3
+obstacle_speed = 0.5
 
 running = True 
 
@@ -45,6 +45,29 @@ while running:
         50
 
     )
+    obstacle_rect = pygame.Rect(
+        obstacle_x,
+        obstacle_y,
+        50,
+        50
+    ) 
+
+    if player_rect.colliderect(obstacle_rect):
+        running = False
+
+        screen.fill((0,0,0))
+
+        game_over_text = font.render(
+            "Game Over!",
+            True,
+            (255,0,0)
+        )
+        screen.blit(game_over_text, (300, 230))
+        screen.blit(score_text, (300, 290))
+
+        pygame.display.update()
+
+        pygame.time.delay(3000)
 
     chest_rect = pygame.Rect(
         chest_x,
