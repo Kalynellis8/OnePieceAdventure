@@ -1,3 +1,4 @@
+import random
 import pygame
 
 pygame.init()
@@ -24,6 +25,7 @@ running = True
 while running:
 
     for event in pygame.event.get():
+        
         if event.type == pygame.QUIT:
             running = False
 
@@ -31,6 +33,28 @@ while running:
 
     keys = pygame.key.get_pressed()
 
+    player_rect = pygame.Rect(
+        player_x,
+        player_y,
+        50,
+        50
+
+    )
+
+    chest_rect = pygame.Rect(
+        chest_x,
+        chest_y,
+        50,
+        50
+    )
+
+    if player_rect.colliderect(chest_rect):
+        score +=50
+
+        chest_x = random.randint(0,750)
+        chest_y = random.randint(0,550)
+
+    
     if keys[pygame.K_LEFT]:
         player_x -= 0.5
 
@@ -53,7 +77,7 @@ while running:
     )
 
     screen.blit(score_text, (20,20))
-    
+
     pygame.display.update()
 
 pygame.quit()
