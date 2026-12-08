@@ -20,6 +20,8 @@ chest_y = 300
 
 score = 0
 
+game_state = "playing"
+
 obstacle_x = 800
 obstacle_y = random.randint(0,550)
 
@@ -33,6 +35,22 @@ while running:
         
         if event.type == pygame.QUIT:
             running = False
+        if event.type == pygame.KEYDOWN:
+        
+            if event.key == pygame.K_SPACE and game_state == "game_over":
+        
+                    player_x = 300
+                    player_y= 200
+        
+                    chest_x = 500
+                    chest_y = 300
+        
+                    obstacle_x = 800
+                    obstacle_y = random.randint(0,500)
+        
+                    score = 0
+        
+                    game_state = "playing"
 
     screen.fill((0,100,255))
 
@@ -53,7 +71,7 @@ while running:
     ) 
 
     if player_rect.colliderect(obstacle_rect):
-        running = False
+        game_state = "game_over"
 
         screen.fill((0,0,0))
 
@@ -119,6 +137,34 @@ while running:
         (255,255,0),
         (obstacle_x, obstacle_y, 50, 50)
     )
+
+    if game_state == "game_over":
+
+        screen.fill((0,0,0))
+
+        game_over_text = font.render(
+            "GAME OVER!",
+            True,
+            (255,0,0)
+        )
+
+        final_score = font.render(
+            f"Final Score: {score}",
+            True,
+            (255,255,255)
+        )
+
+        restart_text = font.render(
+            "Press SPACE to restart",
+            True,
+            (255,255,255)
+        )
+
+        screen.blit(game_over_text, (270, 200))
+        screen.blit(final_score, (290, 260))
+        screen.blit(restart_text, (220, 330))
+
+    
     pygame.display.update()
 
 pygame.quit()
