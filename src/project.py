@@ -7,8 +7,14 @@ screen = pygame.display.set_mode((800,600))
 luffy = pygame.image.load("luffy.png")
 luffy = pygame.transform.scale(luffy,(80,80))
 
+chest = pygame.image.load("chest.png")
+chest = pygame.transform.scale(chest,(80,80))
+
 player_x = 300
 player_y = 200
+
+chest_x = 500
+chest_y = 300
 
 running = True 
 
@@ -36,6 +42,7 @@ while running:
         player_y += 0.5
 
     screen.blit(luffy, (player_x, player_y))
+    screen.blit(chest, (chest_x, chest_y))
 
     pygame.display.update()
 
