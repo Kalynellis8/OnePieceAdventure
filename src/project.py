@@ -7,7 +7,10 @@ screen = pygame.display.set_mode((800,600))
 luffy = pygame.image.load("luffy.png")
 luffy = pygame.transform.scale(luffy,(80,80))
 
-running = True
+player_x = 300
+player_y = 200
+
+running = True 
 
 while running:
 
@@ -18,7 +21,21 @@ while running:
 
     screen.fill((0,100,255))
 
-    screen.blit(luffy,(300,200))
+    keys = pygame.key.get_pressed()
+
+    if keys[pygame.K_LEFT]:
+        player_x -= 0.5
+
+    if keys[pygame.K_RIGHT]:
+        player_x += 0.5
+
+    if keys[pygame.K_UP]:
+        player_y -= 0.5
+
+    if keys[pygame.K_DOWN]:
+        player_y += 0.5
+
+    screen.blit(luffy, (player_x, player_y))
 
     pygame.display.update()
 
