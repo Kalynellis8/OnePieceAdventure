@@ -20,6 +20,11 @@ chest_y = 300
 
 score = 0
 
+obstacle_x = 800
+obstacle_y = random.randint(0,550)
+
+obstacle_speed = 3
+
 running = True 
 
 while running:
@@ -54,6 +59,8 @@ while running:
         chest_x = random.randint(0,750)
         chest_y = random.randint(0,550)
 
+        chest_speed = 0.2
+
     
     if keys[pygame.K_LEFT]:
         player_x -= 0.5
@@ -78,6 +85,17 @@ while running:
 
     screen.blit(score_text, (20,20))
 
+    obstacle_x -= obstacle_speed
+
+    if obstacle_x < -50:
+        obstacle_x = 800
+        obstacle_y = random.randint(0,500)
+
+    pygame.draw.rect(
+        screen,
+        (255,255,0),
+        (obstacle_x, obstacle_y, 50, 50)
+    )
     pygame.display.update()
 
 pygame.quit()
