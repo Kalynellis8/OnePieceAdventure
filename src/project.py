@@ -1,6 +1,7 @@
 import pygame
 
 pygame.init()
+font = pygame.font.SysFont(None, 40)
 
 screen = pygame.display.set_mode((800,600))
 
@@ -15,6 +16,8 @@ player_y = 200
 
 chest_x = 500
 chest_y = 300
+
+score = 0
 
 running = True 
 
@@ -44,6 +47,14 @@ while running:
     screen.blit(luffy, (player_x, player_y))
     screen.blit(chest, (chest_x, chest_y))
 
+    score_text = font.render(
+        f"Score: {score}",
+        True,
+        (255,0,0)
+    )
+
+    screen.blit(score_text, (20,20))
+    
     pygame.display.update()
 
 pygame.quit()
